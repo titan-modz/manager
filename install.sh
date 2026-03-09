@@ -111,11 +111,11 @@ banner() {
   # Note: If you want to keep the remote curl, you must update 'hyzexascii' on your repo.
   # Otherwise, it falls back to this local ASCII art:
   curl -fsSL "${SCRIPT_BASE}/hyzexascii" 2>/dev/null || cat << 'ASCII'
- _   _                       _   _           _           
-| | | |_   _  ___ ___ _   _ | \ | | ___   __| | ___  ___ 
-| |_| | | |  |_  / _ \ \/ / |  \| |/ _ \ / _` |/ _ \/ __|
-|  _  | |_| | / /  __/>  <  | |\  | (_) | (_| |  __/\__ \
-|_| |_|\__, / ___\___/_/\_\ |_| \_|\___/ \__,_|\___||___/
+ _   _                      _   _           _           
+| | | |_   _  ___ ___ _   _| \ | | ___   __| | ___  ___ 
+| |_| | | |  |_  / _ \ \/ /|  \| |/ _ \ / _` |/ _ \/ __|
+|  _  | |_| | / /  __/>  < | |\  | (_) | (_| |  __/\__ \
+|_| |_|\__, / ___\___/_/\_\|_| \_|\___/ \__,_|\___||___/
        |___/                                             
 ASCII
   echo -e "${NC}"
@@ -537,7 +537,7 @@ EOF
 
 do_hvm_panel_update() {
   line
-  echo -e "${WHITE}  Hyzex 5.1 Panel update${NC}"
+  echo -e "${WHITE}  HVM 5.1 Panel update${NC}"
   if [ ! -d "$INSTALL_DIR" ]; then
     err "No Hyzex 5.1 panel found."
     return 1
@@ -556,7 +556,7 @@ do_hvm_panel_update() {
 
 do_hvm_discord_bot_install() {
   line
-  echo -e "${WHITE}  Hyzex Panel Discord Bot install${NC}"
+  echo -e "${WHITE}  HVM Panel Discord Bot install${NC}"
   mkdir -p "$HVM_BOT_DIR"
   WORKER_BASE="${HYZEX_WORKER_BASE:-https://manager.asheocloud.workers.dev}"
   for file in hvm_bot.py requirements.txt config.example.env; do
@@ -568,9 +568,9 @@ do_hvm_discord_bot_install() {
   [ ! -f "$HVM_BOT_ENV" ] && cp "${HVM_BOT_DIR}/config.example.env" "$HVM_BOT_ENV"
   
   step "Creating systemd service (hyzex-discord-bot.service)..."
-  cat > /etc/systemd/system/hyzex-discord-bot.service << EOF
+  cat > /etc/systemd/system/hvm-discord-bot.service << EOF
 [Unit]
-Description=Hyzex Panel Discord Bot
+Description=HVM Panel Discord Bot
 After=network.target
 
 [Service]
@@ -586,8 +586,8 @@ RestartSec=5
 WantedBy=multi-user.target
 EOF
   systemctl daemon-reload
-  systemctl enable hyzex-discord-bot
-  systemctl start hyzex-discord-bot 2>/dev/null || true
+  systemctl enable hvm-discord-bot
+  systemctl start hvm-discord-bot 2>/dev/null || true
   line
   echo -e "${WHITE}  Hyzex Discord Bot installed.${NC}"
   line
@@ -601,8 +601,8 @@ while true; do
   echo -e "${WHITE}4) HVM 5.1 (Hyzex HVM panel + license)${NC}"
   echo -e "${WHITE}5) Install LXC Bot${NC}"
   echo -e "${WHITE}6) Edit LXC Bot settings${NC}"
-  echo -e "${WHITE}7) Hyzex 5.1 Panel update${NC}"
-  echo -e "${WHITE}8) Install Hyzex Discord Bot${NC}"
+  echo -e "${WHITE}7) HVM 5.1 Panel update${NC}"
+  echo -e "${WHITE}8) Install HVM Discord Bot${NC}"
   echo -e "${WHITE}0) Exit${NC}"
   echo ""
   printf "${GRAY}Select [0-8]: ${NC}"
@@ -616,7 +616,6 @@ while true; do
     6) do_lxc_bot_edit ;;
     7) do_hvm_panel_update ;;
     8) do_hvm_discord_bot_install ;;
-    1000) do_hvm_node_install ;;
     0) echo -e "${WHITE}Bye.${NC}"; exit 0 ;;
     *) err "Invalid option." ;;
   esac
